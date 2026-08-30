@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>multi-mikmon &mdash; Monitoring Multi MikroTik</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Layar login -->
+  <div id="login-screen" class="login-screen hidden">
+    <form id="login-form" class="login-card">
+      <h1>multi-mikmon</h1>
+      <p class="subtitle">Dashboard monitoring multi router MikroTik</p>
+      <label>
+        Username
+        <input type="text" id="login-username" autocomplete="username" required />
+      </label>
+      <label>
+        Password
+        <input type="password" id="login-password" autocomplete="current-password" required />
+      </label>
+      <div id="login-error" class="error-text hidden"></div>
+      <button type="submit">Masuk</button>
+    </form>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard-screen" class="dashboard hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>multi-mikmon</h1>
+      </div>
+      <div class="topbar-actions">
+        <span id="poll-info" class="poll-info"></span>
+        <button id="btn-add-router" class="btn btn-primary">+ Tambah Router</button>
+        <span id="whoami" class="whoami"></span>
+        <button id="btn-logout" class="btn btn-ghost">Keluar</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="empty-state" class="empty-state hidden">
+        <p>Belum ada router yang ditambahkan.</p>
+        <button id="btn-add-router-empty" class="btn btn-primary">+ Tambah Router Pertama</button>
+      </div>
+      <div id="router-grid" class="router-grid"></div>
+    </main>
+  </div>
+
+  <!-- Modal tambah/edit router -->
+  <div id="router-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <h2 id="modal-title">Tambah Router</h2>
+      <form id="router-form">
+        <input type="hidden" id="router-id" />
+        <label>
+          Nama
+          <input type="text" id="field-name" placeholder="Router Kantor Pusat" required />
+        </label>
+        <div class="field-row">
+          <label class="grow">
+            Host / IP
+            <input type="text" id="field-host" placeholder="192.168.88.1" required />
+          </label>
+          <label class="port-field">
+            Port API
+            <input type="number" id="field-port" placeholder="8728" />
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="grow">
+            Username
+            <input type="text" id="field-user" placeholder="admin" required />
+          </label>
+          <label class="grow">
+            Password
+            <input type="password" id="field-password" placeholder="(kosongkan jika tidak diubah)" />
+          </label>
+        </div>
+        <label class="checkbox-field">
+          <input type="checkbox" id="field-tls" />
+          Gunakan TLS (API-SSL, default port 8729)
+        </label>
+        <label class="checkbox-field">
+          <input type="checkbox" id="field-hotspot" />
+          Pantau jumlah user hotspot aktif
+        </label>
+        <div id="modal-error" class="error-text hidden"></div>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-modal" class="btn btn-ghost">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
